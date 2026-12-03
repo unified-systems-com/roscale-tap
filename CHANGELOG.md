@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/unified-systems-com/roscale-tap/compare/v0.2.2...v0.3.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **compat:** requires tap 0.6.4.
+
+### Features
+
+* **compat:** cut over to tap v0.6.4 ([cbcf385](https://github.com/unified-systems-com/roscale-tap/commit/cbcf385373bb45de92e128ba6c825f60f68ed15c))
+
 ## [0.2.2](https://github.com/unified-systems-com/roscale-tap/compare/v0.2.1...v0.2.2) (2026-11-05)
 
 
