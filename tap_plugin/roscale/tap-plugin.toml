@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.2.2" # x-release-please-version
+plugin_version = "0.3.0" # x-release-please-version
 requires_tap = ">=0.6.4"  # the 0.6.4 fleet wave (tap#1447): CI runs on the v0.6.4 harness and samsite, which imports this plugin's panels, runs on 0.6.4. roscale ships no migrations, collectors or GRIFT, so the 0.6.0 reset and the run report change none of its code; tap 0.6.x preboot refuses a plugin whose floor is below the 0.6.0 compat floor
 slug = "roscale"
 name = "ROSCALE"
