@@ -40,6 +40,11 @@ Both panels accept the artifact entity id through an explicit page variable rath
 - **Default dimensions:** N/A — no TAP-managed entities in v0.
 - **Icons:** none in v0; may add a panel/document-type icon later.
 
+## Requires
+
+- **tap >= 0.6.4.** ROSCALE has no models, migrations, collectors or GRIFT, so the 0.6 line changes none of its code. The floor follows the 0.6.4 fleet wave: tap 0.6.x refuses a plugin whose `requires_tap` sits below the 0.6.0 compat floor, CI runs on the v0.6.4 harness, and samsite (which imports `tap_plugin.roscale.panels._common` and mounts these panels) runs on 0.6.4.
+- **No plugin dependencies.** The `ci` boot record installs roscale alone.
+
 ## Install
 
 In-tree under `plugins/roscale/`. Once panel implementations land:

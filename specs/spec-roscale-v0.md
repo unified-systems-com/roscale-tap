@@ -9,6 +9,7 @@
   - `roscale-oscal-poam-workbench` — OSCAL POA&M workbench; default page variable `oscal_poam_artifact_entity_id`
 - **Repo shape:** In-tree under `plugins/roscale/` for v0. No standalone git repo or submodule; may be split later if external consumers appear.
 - **Default dimensions:** N/A. ROSCALE contributes no TAP-managed entities (no models, edges, or GRIFT seed data) in v0 — the default-dimensions requirement does not apply.
+- **Core floor:** `requires_tap = ">=0.6.4"` (tap v0.6.4, `85577c0c`). ROSCALE ships no migrations, collectors or GRIFT, so neither the 0.6.0 migration reset (one `0001_baseline` per chain, refused by the schema floor preflight otherwise) nor the 0.6.4 run report touches its code; the floor moves with the 0.6.4 fleet wave because tap 0.6.x preboot refuses a plugin whose floor sits below the 0.6.0 compat floor, plugin CI runs on the v0.6.4 harness, and the consumer (samsite) runs on 0.6.4. The reusable-workflow pins in `.github/workflows/` move with the floor. The `ci` boot record installs roscale alone (no `depends_on`), so it has no dependency pins to move.
 
 ## Philosophy
 
