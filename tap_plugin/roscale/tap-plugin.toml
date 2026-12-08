@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.3.0" # x-release-please-version
-requires_tap = ">=0.6.4"  # the 0.6.4 fleet wave (tap#1447): CI runs on the v0.6.4 harness and samsite, which imports this plugin's panels, runs on 0.6.4. roscale ships no migrations, collectors or GRIFT, so the 0.6.0 reset and the run report change none of its code; tap 0.6.x preboot refuses a plugin whose floor is below the 0.6.0 compat floor
+requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760): CI runs on the v0.7.1 harness, and samsite, which imports this plugin's panels, moves to 0.7.1 with the fleet. roscale ships no migrations, collectors or GRIFT, so the 0.6.0 reset and the run report change none of its code; tap 0.6.x+ preboot refuses a plugin whose floor is below the 0.6.0 compat floor
 slug = "roscale"
 name = "ROSCALE"
 description = "Read OSCAL Edit — TAP helper/presentation plugin that parses, validates, and renders OSCAL documents (System Security Plan and POA&M) inside TAP Web workbench panels."
@@ -8,4 +8,4 @@ description = "Read OSCAL Edit — TAP helper/presentation plugin that parses, v
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "d04d9e49767cdb507ef404aa2b55e81567a9e4874466760c3ad7d36f0e12028e"
+sha256 = "daf8984957a50c614271269e1a15088c7aea52455e51c4b0b9149850842eae28"

@@ -42,7 +42,7 @@ Both panels accept the artifact entity id through an explicit page variable rath
 
 ## Requires
 
-- **tap >= 0.6.4.** ROSCALE has no models, migrations, collectors or GRIFT, so the 0.6 line changes none of its code. The floor follows the 0.6.4 fleet wave: tap 0.6.x refuses a plugin whose `requires_tap` sits below the 0.6.0 compat floor, CI runs on the v0.6.4 harness, and samsite (which imports `tap_plugin.roscale.panels._common` and mounts these panels) runs on 0.6.4.
+- **tap >= 0.7.1.** ROSCALE has no models, migrations, collectors or GRIFT, so the 0.6 and 0.7 lines change none of its code. The floor follows the v0.7.1 fleet pass (tap#1760): the `ci` boot record carries the identity block tap#1759 requires, tap refuses a plugin whose `requires_tap` sits below the 0.6.0 compat floor, CI runs on the v0.7.1 harness, and samsite (which imports `tap_plugin.roscale.panels._common` and mounts these panels) moves to 0.7.1 with the fleet.
 - **No plugin dependencies.** The `ci` boot record installs roscale alone.
 
 ## Install
