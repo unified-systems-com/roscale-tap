@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/roscale-tap/compare/v0.3.0...v0.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* raise the tap floor to v0.7.1 (tap[#1760](https://github.com/unified-systems-com/roscale-tap/issues/1760)) ([abcce31](https://github.com/unified-systems-com/roscale-tap/commit/abcce316fc16dcf4427b66f37a09088fa400fd8a))
+* raise the tap floor to v0.7.1 (tap[#1760](https://github.com/unified-systems-com/roscale-tap/issues/1760)) ([885f92d](https://github.com/unified-systems-com/roscale-tap/commit/885f92d0dcbdcba8b5e5e16be378239195288ad5))
+
 ## [0.3.0](https://github.com/unified-systems-com/roscale-tap/compare/v0.2.2...v0.3.0) (2026-12-03)
 
 

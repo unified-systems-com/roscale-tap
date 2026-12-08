@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.3.0" # x-release-please-version
+plugin_version = "0.3.1" # x-release-please-version
 requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760): CI runs on the v0.7.1 harness, and samsite, which imports this plugin's panels, moves to 0.7.1 with the fleet. roscale ships no migrations, collectors or GRIFT, so the 0.6.0 reset and the run report change none of its code; tap 0.6.x+ preboot refuses a plugin whose floor is below the 0.6.0 compat floor
 slug = "roscale"
 name = "ROSCALE"
