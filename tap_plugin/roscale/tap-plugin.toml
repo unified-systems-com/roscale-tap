@@ -8,4 +8,4 @@ description = "Read OSCAL Edit — TAP helper/presentation plugin that parses, v
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "daf8984957a50c614271269e1a15088c7aea52455e51c4b0b9149850842eae28"
+sha256 = "daecc65cae0c96ac86d392dd9542b2343080e0e80d34401bd524e2e292f64080"
