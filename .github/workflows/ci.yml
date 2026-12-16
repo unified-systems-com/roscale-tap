@@ -28,6 +28,6 @@ jobs:
     # Pinned to unified-systems-com/tap v0.7.1 (9556e367), the manifest floor: plugin-ci's
     # harness is core at the floor tag, and this pin keeps the validation logic on the same
     # release. Move it with the floor.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@9556e3670b1bc90351bae0b89fd4bb5f6fc2e831
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@8cfafca94e018b6ec087529a362686b843ffa5b8
     with:
       plugin_slug: roscale
