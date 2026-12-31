@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.3.1" # x-release-please-version
+plugin_version = "0.4.0" # x-release-please-version
 requires_tap = ">=0.10.0-rc.1"  # tap 0.10 is a breaking release: it boots fresh grids only, and it requires install.offline in boot records and at_most_one_live_per_source on edge types (unified-systems-com/tap#1760)
 slug = "roscale"
 name = "ROSCALE"
@@ -8,4 +8,4 @@ description = "Read OSCAL Edit — TAP helper/presentation plugin that parses, v
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure + self, offline, credential-free. The consumer flips self to editable."
-sha256 = "ac98f01bf1e79b1560066bd963e2179f2298f8f4a1ad879ef713eae36229812d"
+sha256 = "7bd821b4736f472c045a64992071b25bdaff059d6170a6689a3cb8c2a1755074"
