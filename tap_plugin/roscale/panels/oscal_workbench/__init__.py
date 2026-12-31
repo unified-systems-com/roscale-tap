@@ -126,7 +126,7 @@ class OscalWorkbenchPanelType:
     label: ClassVar[str] = "OSCAL SSP Workbench"
     view: ClassVar[str] = "roscale/panels/oscal_workbench.html"
     css: ClassVar[list[str]] = ["roscale/css/workbench.css"]
-    js: ClassVar[list[str]] = []
+    js: ClassVar[list[str]] = ["roscale/js/workbench.js"]
     config_defaults: ClassVar[dict[str, Any]] = {
         "entity_id_var": DEFAULT_VAR_NAME,
     }
