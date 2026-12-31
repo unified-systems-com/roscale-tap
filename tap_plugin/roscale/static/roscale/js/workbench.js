@@ -20,25 +20,34 @@
 
   var WORKBENCHES = "[data-roscale-controls], [data-roscale-poam]";
 
-  function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, function (c) {
-      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c];
-    });
-  }
-
-  function escapeRegex(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
+  // Rebuild the preview line with each match of `q` wrapped in <mark>. The text is placed with
+  // text nodes and created elements only, so nothing from the document is ever parsed as HTML,
+  // and the match is found by plain substring search, so no pattern is built from what was typed.
   function highlightPreview(prev, q) {
     var orig = prev.getAttribute("data-roscale-preview-orig") || "";
+    prev.textContent = "";
     if (q === "") {
       prev.textContent = orig;
       return;
     }
-    var re = new RegExp("(" + escapeRegex(q) + ")", "gi");
-    // Escape the whole string first, then wrap matches found in the escaped form.
-    prev.innerHTML = escapeHtml(orig).replace(re, "<mark>$1</mark>");
+    var lower = orig.toLowerCase();
+    // A few characters change length when lowercased; offsets would then point at the wrong
+    // place, so such a line is shown plain. The row still filters: that uses search_text.
+    if (lower.length !== orig.length) {
+      prev.textContent = orig;
+      return;
+    }
+    var at = 0;
+    while (at < orig.length) {
+      var hit = lower.indexOf(q, at);
+      if (hit === -1) break;
+      if (hit > at) prev.appendChild(document.createTextNode(orig.slice(at, hit)));
+      var mark = document.createElement("mark");
+      mark.textContent = orig.slice(hit, hit + q.length);
+      prev.appendChild(mark);
+      at = hit + q.length;
+    }
+    if (at < orig.length) prev.appendChild(document.createTextNode(orig.slice(at)));
   }
 
   function wire(root) {
