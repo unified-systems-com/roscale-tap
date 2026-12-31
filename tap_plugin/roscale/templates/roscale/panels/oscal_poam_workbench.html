@@ -149,73 +149,7 @@
           </ul>
         </details>
       {% endfor %}
-      <script>
-      (function () {
-        // Same self-contained client-side type-to-filter pattern as the
-        // SSP workbench: pre-computed lowercase search_text on each
-        // POA&M item; substring match toggles display; matching status
-        // groups + matching item cards auto-expand on a non-empty
-        // query; the matched substring is highlighted in the visible
-        // preview line via <mark>.
-        const root = document.currentScript.closest("[data-roscale-poam]");
-        if (!root) return;
-        const input = root.querySelector("[data-roscale-search]");
-        const matchCount = root.querySelector("[data-roscale-match-count]");
-        const families = root.querySelectorAll("[data-roscale-family]");
-        const reqs = root.querySelectorAll("[data-roscale-req]");
-        const totalReqs = reqs.length;
-
-        reqs.forEach((li) => {
-          const prev = li.querySelector(".roscale-req-preview");
-          if (prev && !prev.hasAttribute("data-roscale-preview-orig")) {
-            prev.setAttribute("data-roscale-preview-orig", prev.textContent || "");
-          }
-        });
-
-        function escapeHtml(s) {
-          return s.replace(/[&<>"']/g, (c) => (
-            {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]
-          ));
-        }
-        function escapeRegex(s) {
-          return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        }
-        function highlightPreview(prev, q) {
-          const orig = prev.getAttribute("data-roscale-preview-orig") || "";
-          if (q === "") { prev.textContent = orig; return; }
-          const re = new RegExp("(" + escapeRegex(q) + ")", "gi");
-          prev.innerHTML = escapeHtml(orig).replace(re, "<mark>$1</mark>");
-        }
-
-        function applyFilter() {
-          const q = (input.value || "").trim().toLowerCase();
-          let visibleCount = 0;
-          const familyMatch = new Map();
-          reqs.forEach((li) => {
-            const hay = li.getAttribute("data-roscale-search-text") || "";
-            const matches = q === "" || hay.indexOf(q) !== -1;
-            li.style.display = matches ? "" : "none";
-            if (matches) {
-              visibleCount += 1;
-              const fam = li.closest("[data-roscale-family]");
-              if (fam) familyMatch.set(fam, (familyMatch.get(fam) || 0) + 1);
-            }
-            const card = li.querySelector(".roscale-req-card");
-            if (card) card.open = q !== "" && matches;
-            const prev = li.querySelector(".roscale-req-preview");
-            if (prev) highlightPreview(prev, matches ? q : "");
-          });
-          families.forEach((fam) => {
-            const hits = familyMatch.get(fam) || 0;
-            fam.style.display = q === "" || hits > 0 ? "" : "none";
-            fam.open = q !== "" && hits > 0;
-          });
-          matchCount.textContent = q === "" ? "" : visibleCount + " of " + totalReqs;
-        }
-
-        input.addEventListener("input", applyFilter);
-      })();
-      </script>
+      {# No inline script (tap 0.10 page policy): roscale/js/workbench.js wires this section's filter from the markup. #}
     </section>
   {% endif %}
 
