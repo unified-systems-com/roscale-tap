@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/unified-systems-com/roscale-tap/compare/v0.3.1...v0.4.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.10; tap 0.9 and earlier are no longer supported.
+
+### Bug Fixes
+
+* build the filter highlight from text nodes ([a4e3d20](https://github.com/unified-systems-com/roscale-tap/commit/a4e3d20c0250a1b9a45481d4563740260d693ad6))
+* run on tap 0.10 ([0a88506](https://github.com/unified-systems-com/roscale-tap/commit/0a88506358bffb1d0a66f6bea47dd034736bdf87))
+
 ## [0.3.1](https://github.com/unified-systems-com/roscale-tap/compare/v0.3.0...v0.3.1) (2026-12-08)
 
 
