@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/unified-systems-com/roscale-tap/compare/v0.4.0...v0.4.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* require tap 0.10.0 ([5912d2a](https://github.com/unified-systems-com/roscale-tap/commit/5912d2ae209711dc35c7494a7a5dd8282788f421))
+* require tap 0.10.0 ([199b676](https://github.com/unified-systems-com/roscale-tap/commit/199b6763eb97c946a22a38ee16f07d64bafe2823))
+
 ## [0.4.0](https://github.com/unified-systems-com/roscale-tap/compare/v0.3.1...v0.4.0) (2026-12-31)
 
 
