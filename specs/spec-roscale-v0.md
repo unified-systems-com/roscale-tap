@@ -9,7 +9,7 @@
   - `roscale-oscal-poam-workbench` — OSCAL POA&M workbench; default page variable `oscal_poam_artifact_entity_id`
 - **Repo shape:** In-tree under `plugins/roscale/` for v0. No standalone git repo or submodule; may be split later if external consumers appear.
 - **Default dimensions:** N/A. ROSCALE contributes no TAP-managed entities (no models, edges, or GRIFT seed data) in v0 — the default-dimensions requirement does not apply.
-- **Core floor:** `requires_tap = ">=0.10.0-rc.1"`, the first tap 0.10 candidate (tap#1760). Tap 0.10 is a breaking release that boots fresh grids only. ROSCALE ships no migrations, edge types, collectors or GRIFT, so 0.10 changes two things here: the `ci` boot record states `install.offline` (false), and the panels' scripts are served as static files because 0.10's page policy refuses inline scripts. Plugin CI runs on the v0.10.0-rc.1 harness, and the consumer (samsite) moves to 0.10 with the fleet. The reusable-workflow pins in `.github/workflows/` move with the floor. The `ci` boot record installs roscale alone (no `depends_on`), so it has no dependency pins to move.
+- **Core floor:** `requires_tap = ">=0.10.0"` (tap#1760). Tap 0.10 is a breaking release that boots fresh grids only. ROSCALE ships no migrations, edge types, collectors or GRIFT, so 0.10 changes two things here: the `ci` boot record states `install.offline` (false), and the panels' scripts are served as static files because 0.10's page policy refuses inline scripts. Plugin CI runs on the v0.10.0 harness, and the consumer (samsite) moves to 0.10 with the fleet. The reusable-workflow pins in `.github/workflows/` move with the floor. The `ci` boot record installs roscale alone (no `depends_on`), so it has no dependency pins to move.
 
 ## Philosophy
 

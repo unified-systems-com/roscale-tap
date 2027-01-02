@@ -42,7 +42,7 @@ Both panels accept the artifact entity id through an explicit page variable rath
 
 ## Requires
 
-- **tap 0.10** (`requires_tap = ">=0.10.0-rc.1"`). ROSCALE has no models, migrations, edge types, collectors or GRIFT, so 0.10 changes two things here: the `ci` boot record states `install.offline`, and the panels' scripts are served as static files because 0.10's page policy refuses inline scripts. CI runs on the v0.10.0-rc.1 harness, and samsite (which imports `tap_plugin.roscale.panels._common` and mounts these panels) moves to 0.10 with the fleet (tap#1760).
+- **tap 0.10** (`requires_tap = ">=0.10.0"`). ROSCALE has no models, migrations, edge types, collectors or GRIFT, so 0.10 changes two things here: the `ci` boot record states `install.offline`, and the panels' scripts are served as static files because 0.10's page policy refuses inline scripts. CI runs on the v0.10.0 harness, and samsite (which imports `tap_plugin.roscale.panels._common` and mounts these panels) moves to 0.10 with the fleet (tap#1760).
 - **No plugin dependencies.** The `ci` boot record installs roscale alone.
 
 ## Install
